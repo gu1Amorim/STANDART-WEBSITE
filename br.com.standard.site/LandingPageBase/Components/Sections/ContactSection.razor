@@ -1,0 +1,134 @@
+@inject IContentService Content
+@inject IContactService ContactService
+@inject SiteSettings Settings
+@inject ISnackbar Snackbar
+
+<section id="contato" class="section contact-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="Vamos conversar"
+                       Title="Conte sobre o seu projeto"
+                       Subtitle="Preencha o formulário ou fale direto pelos nossos canais. Respondemos rápido." />
+
+        <MudGrid Spacing="6">
+            <!-- Coluna de informações -->
+            <MudItem xs="12" md="5" Class="reveal">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Email" Color="Color.Primary" />
+                        <div>
+                            <MudText Typo="Typo.subtitle2">E-mail</MudText>
+                            <MudLink Href="@Settings.MailLink">@Settings.Email</MudLink>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <MudIcon Icon="@Icons.Custom.Brands.WhatsApp" Color="Color.Primary" />
+                        <div>
+                            <MudText Typo="Typo.subtitle2">WhatsApp</MudText>
+                            <MudLink Href="@Settings.WhatsAppLink" Target="_blank">@Settings.Phone</MudLink>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <MudIcon Icon="@Icons.Material.Filled.Schedule" Color="Color.Primary" />
+                        <div>
+                            <MudText Typo="Typo.subtitle2">Horário</MudText>
+                            <MudText Typo="Typo.body2">Seg a Sex, 9h às 18h</MudText>
+                        </div>
+                    </div>
+                    <MudDivider Class="my-4" />
+                    <div class="contact-socials">
+                        <MudIconButton Icon="@Icons.Custom.Brands.LinkedIn" Href="@Settings.LinkedInUrl" Target="_blank" />
+                        <MudIconButton Icon="@Icons.Custom.Brands.Instagram" Href="@Settings.InstagramUrl" Target="_blank" />
+                        <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Href="@Settings.GitHubUrl" Target="_blank" />
+                    </div>
+                </div>
+            </MudItem>
+
+            <!-- Coluna do formulário -->
+            <MudItem xs="12" md="7" Class="reveal">
+                <MudPaper Elevation="0" Class="contact-form-card">
+                    <MudForm @ref="_form" Model="_model" Validation="_validator.ValidateValue">
+                        <MudGrid Spacing="3">
+                            <MudItem xs="12" sm="6">
+                                <MudTextField @bind-Value="_model.Name" For="@(() => _model.Name)"
+                                              Label="Nome" Variant="Variant.Outlined" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudTextField @bind-Value="_model.Email" For="@(() => _model.Email)"
+                                              Label="E-mail" Variant="Variant.Outlined" InputType="InputType.Email" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudTextField @bind-Value="_model.Phone" For="@(() => _model.Phone)"
+                                              Label="Telefone (opcional)" Variant="Variant.Outlined" />
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudTextField @bind-Value="_model.Company" For="@(() => _model.Company)"
+                                              Label="Empresa (opcional)" Variant="Variant.Outlined" />
+                            </MudItem>
+                            <MudItem xs="12">
+                                <MudSelect @bind-Value="_model.ProjectType" For="@(() => _model.ProjectType)"
+                                           Label="Tipo de projeto" Variant="Variant.Outlined">
+                                    @foreach (var type in Content.GetProjectTypes())
+                                    {
+                                        <MudSelectItem Value="@type">@type</MudSelectItem>
+                                    }
+                                </MudSelect>
+                            </MudItem>
+                            <MudItem xs="12">
+                                <MudTextField @bind-Value="_model.Body" For="@(() => _model.Body)"
+                                              Label="Sua mensagem" Variant="Variant.Outlined"
+                                              Lines="4" AutoGrow="true" />
+                            </MudItem>
+                            <MudItem xs="12">
+                                <MudButton OnClick="Submit" Disabled="_sending"
+                                           Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+                                           FullWidth="true" EndIcon="@Icons.Material.Filled.Send">
+                                    @if (_sending)
+                                    {
+                                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                                        <span>Enviando...</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Enviar mensagem</span>
+                                    }
+                                </MudButton>
+                            </MudItem>
+                        </MudGrid>
+                    </MudForm>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</section>
+
+@code {
+    private MudForm _form = null!;
+    private readonly ContactMessage _model = new();
+    private readonly ModelValidator<ContactMessage> _validator = new();
+    private bool _sending;
+
+    private async Task Submit()
+    {
+        await _form.Validate();
+        if (!_form.IsValid) return;
+
+        _sending = true;
+        try
+        {
+            var result = await ContactService.SendAsync(_model);
+            if (result.Success)
+            {
+                Snackbar.Add(result.Message, Severity.Success);
+                await _form.ResetAsync();
+            }
+            else
+            {
+                Snackbar.Add(result.Message, Severity.Error);
+            }
+        }
+        finally
+        {
+            _sending = false;
+        }
+    }
+}

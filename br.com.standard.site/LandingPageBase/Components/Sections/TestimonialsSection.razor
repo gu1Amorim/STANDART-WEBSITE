@@ -1,0 +1,30 @@
+@inject IContentService Content
+
+<section id="depoimentos" class="section testimonials-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="Prova social"
+                       Title="O que dizem nossos clientes"
+                       Subtitle="Resultados reais de quem confiou no nosso trabalho." />
+
+        <MudGrid Spacing="4">
+            @foreach (var t in Content.GetTestimonials())
+            {
+                <MudItem xs="12" md="4" Class="reveal">
+                    <MudPaper Elevation="0" Class="testimonial-card">
+                        <MudRating ReadOnly="true" SelectedValue="t.Rating" Class="testimonial-rating" />
+                        <MudText Typo="Typo.body1" Class="testimonial-quote">"@t.Quote"</MudText>
+                        <div class="testimonial-author">
+                            <MudAvatar>
+                                <MudImage Src="@t.AvatarUrl" Alt="@t.Author" />
+                            </MudAvatar>
+                            <div>
+                                <MudText Typo="Typo.subtitle2" Class="testimonial-name">@t.Author</MudText>
+                                <MudText Typo="Typo.body2" Class="testimonial-role">@t.Role</MudText>
+                            </div>
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>

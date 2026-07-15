@@ -1,0 +1,15 @@
+@inject IContentService Content
+
+<section class="stats-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudGrid Justify="Justify.Center">
+            @foreach (var stat in Content.GetStats())
+            {
+                <MudItem xs="6" md="3" Class="stat-item reveal">
+                    <MudText Typo="Typo.h2" Class="stat-value">@stat.Value</MudText>
+                    <MudText Typo="Typo.body2" Class="stat-label">@stat.Label</MudText>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>

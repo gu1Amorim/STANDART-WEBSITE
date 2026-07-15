@@ -1,0 +1,46 @@
+@inject SiteSettings Settings
+
+<section id="hero" class="hero-section">
+    <div class="hero-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <MudContainer MaxWidth="MaxWidth.Large" Class="hero-content">
+        <MudChip T="string" Variant="Variant.Outlined" Color="Color.Secondary"
+                 Icon="@Icons.Material.Filled.AutoAwesome" Class="hero-badge reveal">
+            Desenvolvimento web sob medida
+        </MudChip>
+
+        <MudText Typo="Typo.h1" Class="hero-title reveal">
+            @Settings.Tagline
+        </MudText>
+
+        <MudText Typo="Typo.subtitle1" Class="hero-subtitle reveal">
+            Criamos sites, lojas e sistemas rápidos, bonitos e feitos para vender.
+            Do briefing ao lançamento, cuidamos de tudo.
+        </MudText>
+
+        <div class="hero-actions reveal">
+            <MudButton Href="#contato" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+                       EndIcon="@Icons.Material.Filled.RocketLaunch" Class="hero-cta-primary">
+                Começar meu projeto
+            </MudButton>
+            <MudButton Href="#catalogo" Variant="Variant.Outlined" Color="Color.Inherit" Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.Visibility" Class="hero-cta-secondary">
+                Ver trabalhos
+            </MudButton>
+        </div>
+
+        <div class="hero-trust reveal">
+            <MudIcon Icon="@Icons.Material.Filled.Verified" Color="Color.Secondary" Size="Size.Small" />
+            <MudText Typo="Typo.body2">Mais de 120 projetos entregues com nota máxima</MudText>
+        </div>
+    </MudContainer>
+
+    <div class="hero-scroll-hint">
+        <MudIcon Icon="@Icons.Material.Filled.KeyboardArrowDown" />
+    </div>
+</section>

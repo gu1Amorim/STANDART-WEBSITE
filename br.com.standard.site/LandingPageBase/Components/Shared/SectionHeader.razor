@@ -1,0 +1,17 @@
+<div class="section-header reveal">
+    @if (!string.IsNullOrWhiteSpace(Eyebrow))
+    {
+        <MudText Typo="Typo.overline" Class="section-eyebrow">@Eyebrow</MudText>
+    }
+    <MudText Typo="Typo.h2" Class="section-title">@Title</MudText>
+    @if (!string.IsNullOrWhiteSpace(Subtitle))
+    {
+        <MudText Typo="Typo.subtitle1" Class="section-subtitle">@Subtitle</MudText>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Eyebrow { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Subtitle { get; set; }
+}

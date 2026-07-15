@@ -1,0 +1,23 @@
+@inject IContentService Content
+
+<section id="processo" class="section process-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="Como trabalhamos"
+                       Title="Um processo claro, do início ao lançamento"
+                       Subtitle="Você sabe exatamente em que etapa o projeto está — sem surpresas." />
+
+        <div class="process-track">
+            @foreach (var step in Content.GetProcess())
+            {
+                <div class="process-step reveal">
+                    <div class="process-number">@step.Number.ToString("00")</div>
+                    <div class="process-icon">
+                        <MudIcon Icon="@step.Icon" />
+                    </div>
+                    <MudText Typo="Typo.h5" Class="process-title">@step.Title</MudText>
+                    <MudText Typo="Typo.body2" Class="process-desc">@step.Description</MudText>
+                </div>
+            }
+        </div>
+    </MudContainer>
+</section>

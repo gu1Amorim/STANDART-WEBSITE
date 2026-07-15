@@ -1,0 +1,33 @@
+@inject IContentService Content
+
+<section id="servicos" class="section services-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="O que fazemos"
+                       Title="Serviços que impulsionam o seu negócio"
+                       Subtitle="Escolha o modelo ideal ou combine vários. Tudo entregue com performance e design de ponta." />
+
+        <MudGrid Spacing="4">
+            @foreach (var service in Content.GetServices())
+            {
+                <MudItem xs="12" sm="6" md="4" Class="reveal">
+                    <MudPaper Elevation="0" Class="service-card">
+                        <div class="service-icon">
+                            <MudIcon Icon="@service.Icon" Size="Size.Large" />
+                        </div>
+                        <MudText Typo="Typo.h5" Class="service-title">@service.Title</MudText>
+                        <MudText Typo="Typo.body2" Class="service-desc">@service.Description</MudText>
+                        <div class="service-features">
+                            @foreach (var feature in service.Features)
+                            {
+                                <div class="service-feature">
+                                    <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" Color="Color.Secondary" />
+                                    <MudText Typo="Typo.body2">@feature</MudText>
+                                </div>
+                            }
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>

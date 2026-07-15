@@ -1,0 +1,70 @@
+@inject IContentService Content
+
+<section id="catalogo" class="section catalog-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="Portfólio"
+                       Title="Projetos que já colocamos no ar"
+                       Subtitle="Uma amostra do que entregamos. Filtre por categoria para ver o que combina com você." />
+
+        <div class="catalog-filters reveal">
+            @foreach (var cat in _categories)
+            {
+                <MudChip T="string"
+                         Variant="@(_active == cat ? Variant.Filled : Variant.Outlined)"
+                         Color="@(_active == cat ? Color.Primary : Color.Default)"
+                         OnClick="@(() => _active = cat)"
+                         Class="catalog-filter">
+                    @cat
+                </MudChip>
+            }
+        </div>
+
+        <MudGrid Spacing="4">
+            @foreach (var item in Filtered)
+            {
+                <MudItem xs="12" sm="6" md="4" Class="reveal">
+                    <MudPaper Elevation="0" Class="catalog-card">
+                        <div class="catalog-media" style="background-image:url('@item.ImageUrl')">
+                            <div class="catalog-overlay">
+                                <MudText Typo="Typo.overline" Class="catalog-cat">@item.Category</MudText>
+                                <MudText Typo="Typo.h5" Class="catalog-title">@item.Title</MudText>
+                                <MudText Typo="Typo.body2" Class="catalog-desc">@item.Description</MudText>
+                                <div class="catalog-tags">
+                                    @foreach (var tag in item.Tags)
+                                    {
+                                        <span class="catalog-tag">@tag</span>
+                                    }
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(item.LinkUrl))
+                                {
+                                    <MudButton Href="@item.LinkUrl" Target="_blank"
+                                               Variant="Variant.Text" Color="Color.Inherit"
+                                               EndIcon="@Icons.Material.Filled.OpenInNew"
+                                               Class="catalog-link">Ver projeto</MudButton>
+                                }
+                            </div>
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>
+
+@code {
+    private string _active = "Todos";
+
+    private string[] _categories = Array.Empty<string>();
+
+    protected override void OnInitialized()
+    {
+        _categories = new[] { "Todos" }
+            .Concat(Content.GetCatalog().Select(c => c.Category).Distinct())
+            .ToArray();
+    }
+
+    private IEnumerable<CatalogItem> Filtered =>
+        _active == "Todos"
+            ? Content.GetCatalog()
+            : Content.GetCatalog().Where(c => c.Category == _active);
+}

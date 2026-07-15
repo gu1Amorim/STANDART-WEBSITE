@@ -1,0 +1,24 @@
+# Build
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# .NET
+*.user
+*.suo
+project.lock.json
+.vs/
+.vscode/
+
+# Rider
+.idea/
+
+# Publicação
+publish/
+dist/
+*.publishsettings
+
+# SO
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+@page "/"
+@inject SiteSettings Settings
+
+<PageTitle>@Settings.FullBrand — @Settings.Tagline</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="@Settings.Tagline" />
+    <meta property="og:title" content="@Settings.FullBrand" />
+    <meta property="og:description" content="@Settings.Tagline" />
+    <meta property="og:type" content="website" />
+</HeadContent>
+
+@* ------- Estrutura em cascata da landing page ------- *@
+<HeroSection />
+<StatsSection />
+<ServicesSection />
+<CatalogSection />
+<ProcessSection />
+<TestimonialsSection />
+<CollaboratorsSection />
+<CtaSection />
+<ContactSection />
+<FooterSection />

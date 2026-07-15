@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+
+<MudThemeProvider @ref="_themeProvider" Theme="LandingTheme.Theme" @bind-IsDarkMode="_isDark" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout Class="landing-layout">
+
+    <NavMenu IsDark="_isDark" OnToggleTheme="ToggleTheme" />
+
+    <MudMainContent Class="pa-0">
+        @Body
+    </MudMainContent>
+
+    <SideContactBar />
+    <ScrollToTop />
+
+</MudLayout>
+
+@code {
+    private MudThemeProvider _themeProvider = null!;
+    private bool _isDark;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Respeita a preferência de tema do sistema operacional do visitante.
+            _isDark = await _themeProvider.GetSystemPreference();
+            StateHasChanged();
+        }
+    }
+
+    private void ToggleTheme() => _isDark = !_isDark;
+}

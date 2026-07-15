@@ -1,0 +1,42 @@
+@inject IContentService Content
+
+<section id="equipe" class="section collaborators-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <SectionHeader Eyebrow="Quem faz acontecer"
+                       Title="Conheça a equipe"
+                       Subtitle="Pessoas experientes cuidando de cada detalhe do seu projeto." />
+
+        <MudGrid Spacing="4" Justify="Justify.Center">
+            @foreach (var person in Content.GetCollaborators())
+            {
+                <MudItem xs="12" sm="6" md="3" Class="reveal">
+                    <MudPaper Elevation="0" Class="collab-card">
+                        <div class="collab-avatar">
+                            <MudImage Src="@person.AvatarUrl" Alt="@person.Name" ObjectFit="ObjectFit.Cover" />
+                        </div>
+                        <MudText Typo="Typo.h6" Class="collab-name">@person.Name</MudText>
+                        <MudText Typo="Typo.body2" Class="collab-role">@person.Role</MudText>
+                        <MudText Typo="Typo.body2" Class="collab-bio">@person.Bio</MudText>
+                        <div class="collab-socials">
+                            @if (!string.IsNullOrWhiteSpace(person.LinkedInUrl))
+                            {
+                                <MudIconButton Icon="@Icons.Custom.Brands.LinkedIn" Size="Size.Small"
+                                               Href="@person.LinkedInUrl" Target="_blank" aria-label="LinkedIn" />
+                            }
+                            @if (!string.IsNullOrWhiteSpace(person.GitHubUrl))
+                            {
+                                <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Size="Size.Small"
+                                               Href="@person.GitHubUrl" Target="_blank" aria-label="GitHub" />
+                            }
+                            @if (!string.IsNullOrWhiteSpace(person.Email))
+                            {
+                                <MudIconButton Icon="@Icons.Material.Filled.Email" Size="Size.Small"
+                                               Href="@($"mailto:{person.Email}")" aria-label="E-mail" />
+                            }
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudContainer>
+</section>

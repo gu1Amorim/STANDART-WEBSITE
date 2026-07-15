@@ -1,0 +1,102 @@
+@inject SiteSettings Settings
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<MudAppBar Fixed="true" Elevation="0" Dense="false"
+           Class="@($"landing-appbar {(_scrolled ? "scrolled" : "")}")">
+
+    <MudLink Href="#hero" Underline="Underline.None" Class="brand-logo">
+        <MudText Typo="Typo.h6" Class="brand-text">
+            @Settings.BrandName<span class="brand-accent">@Settings.BrandSuffix</span>
+        </MudText>
+    </MudLink>
+
+    <MudSpacer />
+
+    <!-- Menu desktop -->
+    <div class="nav-links d-none d-md-flex">
+        @foreach (var (anchor, label) in _links)
+        {
+            <MudLink Href="@anchor" Underline="Underline.None" Class="nav-link">@label</MudLink>
+        }
+    </div>
+
+    <MudSpacer />
+
+    <MudTooltip Text="@(IsDark ? "Modo claro" : "Modo escuro")">
+        <MudIconButton Icon="@(IsDark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit" OnClick="OnToggleTheme" Class="mr-1" />
+    </MudTooltip>
+
+    <MudButton Href="#contato" Variant="Variant.Filled" Color="Color.Primary"
+               EndIcon="@Icons.Material.Filled.ArrowForward"
+               Class="cta-nav d-none d-sm-inline-flex">
+        Fale conosco
+    </MudButton>
+
+    <!-- Botão do menu mobile -->
+    <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit"
+                   Class="d-flex d-md-none" OnClick="@(() => _drawerOpen = true)" />
+</MudAppBar>
+
+<!-- Drawer mobile -->
+<MudDrawer @bind-Open="_drawerOpen" Anchor="Anchor.Right" Elevation="2"
+           Variant="DrawerVariant.Temporary" Class="mobile-drawer">
+    <MudDrawerHeader>
+        <MudText Typo="Typo.h6">@Settings.BrandName<span class="brand-accent">@Settings.BrandSuffix</span></MudText>
+    </MudDrawerHeader>
+    <MudNavMenu>
+        @foreach (var (anchor, label) in _links)
+        {
+            <MudNavLink Href="@anchor" OnClick="@(() => _drawerOpen = false)"
+                        Icon="@Icons.Material.Filled.ChevronRight">@label</MudNavLink>
+        }
+    </MudNavMenu>
+    <div class="pa-4">
+        <MudButton Href="#contato" FullWidth="true" Variant="Variant.Filled" Color="Color.Primary"
+                   OnClick="@(() => _drawerOpen = false)">Fale conosco</MudButton>
+    </div>
+</MudDrawer>
+
+@code {
+    [Parameter] public bool IsDark { get; set; }
+    [Parameter] public EventCallback OnToggleTheme { get; set; }
+
+    private bool _drawerOpen;
+    private bool _scrolled;
+    private DotNetObjectReference<NavMenu>? _ref;
+
+    private readonly (string Anchor, string Label)[] _links =
+    {
+        ("#servicos", "Serviços"),
+        ("#catalogo", "Catálogo"),
+        ("#processo", "Processo"),
+        ("#equipe", "Equipe"),
+        ("#contato", "Contato"),
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ref = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("landing.registerScroll", _ref);
+        }
+    }
+
+    [JSInvokable]
+    public void OnScroll(bool scrolled)
+    {
+        if (_scrolled != scrolled)
+        {
+            _scrolled = scrolled;
+            StateHasChanged();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { await JS.InvokeVoidAsync("landing.unregisterScroll"); } catch { }
+        _ref?.Dispose();
+    }
+}

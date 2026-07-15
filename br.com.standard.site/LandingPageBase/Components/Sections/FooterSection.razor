@@ -1,0 +1,51 @@
+@inject SiteSettings Settings
+
+<footer class="footer-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudGrid Spacing="4">
+            <MudItem xs="12" md="4">
+                <MudText Typo="Typo.h5" Class="footer-brand">
+                    @Settings.BrandName<span class="brand-accent">@Settings.BrandSuffix</span>
+                </MudText>
+                <MudText Typo="Typo.body2" Class="footer-tagline">@Settings.Tagline</MudText>
+                <div class="footer-socials">
+                    <MudIconButton Icon="@Icons.Custom.Brands.LinkedIn" Href="@Settings.LinkedInUrl" Target="_blank" Size="Size.Small" />
+                    <MudIconButton Icon="@Icons.Custom.Brands.Instagram" Href="@Settings.InstagramUrl" Target="_blank" Size="Size.Small" />
+                    <MudIconButton Icon="@Icons.Custom.Brands.GitHub" Href="@Settings.GitHubUrl" Target="_blank" Size="Size.Small" />
+                    <MudIconButton Icon="@Icons.Custom.Brands.WhatsApp" Href="@Settings.WhatsAppLink" Target="_blank" Size="Size.Small" />
+                </div>
+            </MudItem>
+
+            <MudItem xs="6" md="2">
+                <MudText Typo="Typo.subtitle2" Class="footer-col-title">Navegação</MudText>
+                <MudLink Href="#servicos" Class="footer-link">Serviços</MudLink>
+                <MudLink Href="#catalogo" Class="footer-link">Catálogo</MudLink>
+                <MudLink Href="#processo" Class="footer-link">Processo</MudLink>
+                <MudLink Href="#equipe" Class="footer-link">Equipe</MudLink>
+            </MudItem>
+
+            <MudItem xs="6" md="2">
+                <MudText Typo="Typo.subtitle2" Class="footer-col-title">Empresa</MudText>
+                <MudLink Href="#depoimentos" Class="footer-link">Depoimentos</MudLink>
+                <MudLink Href="#contato" Class="footer-link">Contato</MudLink>
+                <MudLink Href="#" Class="footer-link">Política de privacidade</MudLink>
+                <MudLink Href="#" Class="footer-link">Termos de uso</MudLink>
+            </MudItem>
+
+            <MudItem xs="12" md="4">
+                <MudText Typo="Typo.subtitle2" Class="footer-col-title">Contato</MudText>
+                <MudLink Href="@Settings.MailLink" Class="footer-link">@Settings.Email</MudLink>
+                <MudLink Href="@Settings.WhatsAppLink" Target="_blank" Class="footer-link">@Settings.Phone</MudLink>
+            </MudItem>
+        </MudGrid>
+
+        <MudDivider Class="footer-divider" />
+
+        <div class="footer-bottom">
+            <MudText Typo="Typo.body2">
+                © @DateTime.Now.Year @Settings.FullBrand. Todos os direitos reservados.
+            </MudText>
+            <MudText Typo="Typo.body2">Feito com .NET + MudBlazor</MudText>
+        </div>
+    </MudContainer>
+</footer>
