@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36301.6 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12023.21 stable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LandingPageBase", "LandingPageBase.csproj", "{DBD5FEBC-7FD9-821E-429C-66CA30D03345}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LandingPageBase", "LandingPageBase\LandingPageBase.csproj", "{2B1BEC50-2736-0078-0235-9EE3C1AFDA14}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +11,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{DBD5FEBC-7FD9-821E-429C-66CA30D03345}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DBD5FEBC-7FD9-821E-429C-66CA30D03345}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DBD5FEBC-7FD9-821E-429C-66CA30D03345}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DBD5FEBC-7FD9-821E-429C-66CA30D03345}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B1BEC50-2736-0078-0235-9EE3C1AFDA14}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B1BEC50-2736-0078-0235-9EE3C1AFDA14}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B1BEC50-2736-0078-0235-9EE3C1AFDA14}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B1BEC50-2736-0078-0235-9EE3C1AFDA14}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
